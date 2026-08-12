@@ -75,7 +75,7 @@
 | `magnet_diameter`   | 15     | マグネット直径                           |
 | `magnet_thickness`  | 3      | マグネット厚み = 穴の深さ                |
 | `magnet_margin`     | 4      | 壁の厚み = 直径 + このマージン           |
-| `magnet_clearance`  | 0.3    | 穴径の嵌合クリアランス                   |
+| `magnet_clearance`  | 0.2    | 穴径の嵌合クリアランス                   |
 | `magnet_count`      | 3      | 下の壁 / 奥の壁 それぞれの個数           |
 | `fillet`            | 2      | Y 方向に平行な稜のフィレット半径         |
 

@@ -41,7 +41,7 @@ class Param(BaseModel):
     magnet_diameter: float = 15.0
     magnet_thickness: float = 3.0
     magnet_margin: float = 4.0  # 壁の厚み = マグネット直径 + このマージン
-    magnet_clearance: float = 0.3  # 穴径の嵌合クリアランス
+    magnet_clearance: float = 0.2  # 穴径の嵌合クリアランス
     magnet_count: int = 3  # 下の壁 / 奥の壁 それぞれの個数
 
     fillet: float = 2.0
