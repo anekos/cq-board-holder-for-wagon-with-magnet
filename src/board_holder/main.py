@@ -6,6 +6,9 @@
     Y … ワゴン面から離れる方向 (ワゴン面 = Y0)
     Z … 鉛直方向 (0 .. plate_height)
 
+板の外寸 plate_width / plate_height は 内寸 + 壁の厚み で決まる。
+壁は X, Z の原点側にあるので、収納できる範囲は X, Z とも wall_thickness 以上。
+
 ワゴン面 (Y=0) 〜 wall_height までが「下の壁」と「奥の壁」、
 その先の plate_thickness 分がワゴンと平行な広い板。
 ボードは ワゴン面 と 広い板 の間 (幅 wall_height) に差し込む。
@@ -18,9 +21,13 @@ from pydantic import BaseModel
 
 
 class Param(BaseModel):
-    # ワゴンと平行な広い板
-    plate_width: float = 200.0
-    plate_height: float = 200.0
+    # 収納できるボードのサイズ (内寸)。
+    # 幅 は 奥の壁の内側 (X = wall_thickness) から板の手前端まで、
+    # 高さ は 下の壁の上面 (Z = wall_thickness) から板の上端まで。
+    # 広い板の外寸は これに wall_thickness を足したものになる。
+    inner_width: float = 200.0
+    inner_height: float = 200.0
+
     plate_thickness: float = 5.0
 
     # ワゴンに垂直な壁 (下 / 奥) の張り出し = ボードの収納幅
@@ -45,9 +52,19 @@ class Param(BaseModel):
         return self.magnet_diameter + self.magnet_margin
 
     @property
+    def plate_width(self) -> float:
+        """広い板の外寸 (X)。内寸 + 奥の壁の厚み。"""
+        return self.inner_width + self.wall_thickness
+
+    @property
+    def plate_height(self) -> float:
+        """広い板の外寸 (Z)。内寸 + 下の壁の厚み。"""
+        return self.inner_height + self.wall_thickness
+
+    @property
     def filename(self) -> str:
         return (
-            f"v{ver()}-{self.plate_width:g}x{self.plate_height:g}"
+            f"v{ver()}-i{self.inner_width:g}x{self.inner_height:g}"
             f"-w{self.wall_height:g}-t{self.plate_thickness:g}"
             f"-m{self.magnet_count}.stl"
         )
