@@ -16,11 +16,11 @@
 """
 
 import cadquery as cq
+from click_cadquery import BuildParam
 from click_cadquery.git import version_number as ver
-from pydantic import BaseModel
 
 
-class Param(BaseModel):
+class Param(BuildParam):
     # 収納できるボードのサイズ (内寸)。
     # 幅 は 奥の壁の内側 (X = wall_thickness) から板の手前端まで、
     # 高さ は 下の壁の上面 (Z = wall_thickness) から板の上端まで。
