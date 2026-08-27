@@ -1,14 +1,14 @@
 .PHONY: interactive
 interactive:
-	uv run board-holder -- interactive
+	uv run app -- interactive
 
 .PHONY: build
 build:
-	axe src/**/*.py -- uv run board-holder -- build
+	axe src/**/*.py -- uv run app -- build
 
 .PHONY: watch
 watch:
-	axe src/**/*.py -- uv run board-holder -- build --show
+	axe src/**/*.py -- uv run app -- build --show
 
 .PHONY: setup
 setup:

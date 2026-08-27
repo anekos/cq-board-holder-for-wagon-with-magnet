@@ -14,7 +14,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project.scripts]
-board-holder = "board_holder:main"
+app = "board_holder:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/board_holder"]
